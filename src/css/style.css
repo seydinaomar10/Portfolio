@@ -1,0 +1,703 @@
+/* ============================================
+   style.css - Portfolio Omar DIOP
+   Palette: Bleu Marine, Blanc, Gris
+   ============================================ */
+
+/* ===== Variables et boîtes ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Couleurs du site ===== */
+:root {
+    --primary-color: #002b5c;      /* Bleu marine */
+    --secondary-color: #0047ab;    /* Bleu plus clair */
+    --accent-color: #ff6b35;       /* Orange/rouille */
+    --text-dark: #333333;
+    --text-light: #666666;
+    --bg-light: #f5f5f5;
+    --bg-white: #ffffff;
+    --border-color: #ddd;
+}
+
+/* Mode sombre */
+body.dark-mode {
+    --primary-color: #1a1a1a;
+    --bg-white: #0d1117;
+    --text-dark: #f5f5f5;
+    --text-light: #ccc;
+    --bg-light: #1c1c1c;
+    --accent-color: #ff6b35;    /* Orange conservé en mode sombre */
+}
+
+/* ===== Corps et typo ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* ===== Navigation fixe ===== */
+#main-nav {
+    position: fixed;
+    width: 100%;
+    background-color: var(--primary-color);
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#main-nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#main-nav li {
+    margin: 0;
+}
+
+#main-nav a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--bg-white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#main-nav a:hover {
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+}
+
+/* ===== Sections ===== */
+body {
+    padding-top: 60px; /* Pour laisser de la place au menu */
+}
+
+.section {
+    padding: 4rem 2rem;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: var(--bg-white);
+}
+
+.section:nth-child(odd) {
+    background-color: var(--bg-light);
+}
+
+.section h2 {
+    margin-bottom: 2rem;
+}
+
+/* ===== Section Accueil (Hero) ===== */
+#accueil {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--bg-white);
+    min-height: 90vh;
+    padding-top: 6rem;
+}
+
+#accueil h1 {
+    font-size: 3rem;
+    color: var(--bg-white);
+    margin-bottom: 1rem;
+    animation: slideDown 0.8s ease;
+}
+
+#accueil p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    animation: slideUp 0.8s ease 0.2s both;
+}
+
+.hero-content {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===== Boutons ===== */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    margin: 0.5rem;
+    background-color: var(--accent-color);
+    color: var(--bg-white);
+    border-radius: 0.3rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid var(--accent-color);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+}
+
+#accueil .btn {
+    background-color: var(--accent-color);
+    color: var(--bg-white);
+    border: 2px solid var(--accent-color);
+}
+
+/* ===== Section À propos ===== */
+#apropos {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#apropos p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* ===== Section Compétences ===== */
+#competences ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding: 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#competences li {
+    background-color: var(--bg-white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-weight: 500;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#competences li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    border-top: 4px solid var(--accent-color);
+}
+
+/* ===== Section Projets ===== */
+#projets {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+#projets p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== Section Certifications ===== */
+#certifications {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#certifications p {
+    font-size: 1.1rem;
+}
+
+/* ===== Section CV ===== */
+#cv {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#cv a {
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* ===== Section Contact ===== */
+#contact {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#contact p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== Formulaire de Contact ===== */
+.contact-form {
+    background-color: var(--bg-white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 0.8rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0.3rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px rgba(0, 71, 171, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-size: 0.95rem;
+}
+
+/* Bouton Submit */
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: var(--accent-color);
+    color: var(--bg-white);
+    border: 2px solid var(--accent-color);
+    border-radius: 0.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+}
+
+/* Message de retour */
+.form-message {
+    padding: 1rem;
+    border-radius: 0.3rem;
+    margin-bottom: 1.5rem;
+    display: none;
+    text-align: center;
+    font-weight: 500;
+}
+
+.form-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+    display: block;
+}
+
+.form-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+    display: block;
+}
+
+.form-message ul {
+    list-style-position: inside;
+    margin-top: 0.5rem;
+}
+
+.form-message li {
+    text-align: left;
+    margin: 0.5rem 0;
+}
+
+/* Réseaux sociaux */
+.social-links {
+    text-align: center;
+}
+
+.social-links h3 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* ===== PHASE 6 - Nouvelle section ACCUEIL (HERO) ===== */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--bg-white);
+    min-height: 90vh;
+    padding-top: 6rem !important;
+}
+
+.profile-photo {
+    margin-bottom: 2rem;
+    animation: slideDown 0.8s ease;
+}
+
+.profile-photo img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--accent-color);
+    object-fit: cover;
+}
+
+#accueil h1 {
+    color: var(--bg-white);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0.5rem 0;
+}
+
+.subtitle-light {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.5rem;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-outline {
+    background-color: transparent !important;
+    color: var(--accent-color) !important;
+    border: 2px solid var(--accent-color) !important;
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-color) !important;
+    color: var(--bg-white) !important;
+}
+
+/* ===== PHASE 6 - Section À PROPOS enrichie ===== */
+.about-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-item {
+    background-color: var(--bg-white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.about-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.about-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.about-item p {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* ===== PHASE 6 - Section COMPÉTENCES améliorée ===== */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 2rem auto;
+}
+
+.skill-group {
+    background-color: var(--bg-white);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.skill-group:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.skill-group h3 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.skill-group ul li {
+    padding: 0.4rem 0;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ===== PHASE 6 - Section PROJETS ===== */
+.projects-list {
+    max-width: 1000px;
+    margin: 2rem auto;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.project-item {
+    background-color: var(--bg-white);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.project-item:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.project-item h4 {
+    margin-top: 0;
+}
+
+.project-item p {
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+}
+
+/* ===== PHASE 6 - Section FORMATION / EDUCATION ===== */
+.education-timeline {
+    max-width: 900px;
+    margin: 2rem auto;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.edu-item {
+    background-color: var(--bg-white);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.edu-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.edu-item h4 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.05rem;
+}
+
+.edu-item p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* ===== Responsive Design ===== */
+
+/* Tablettes (768px et plus) */
+@media (max-width: 768px) {
+    #main-nav ul {
+        flex-wrap: wrap;
+    }
+
+    #main-nav a {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .section {
+        padding: 3rem 1.5rem;
+        min-height: auto;
+    }
+
+    body {
+        padding-top: 50px;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+
+    #accueil h1 {
+        font-size: 2.2rem;
+    }
+
+    #accueil p {
+        font-size: 1.1rem;
+    }
+
+    #competences ul {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    #competences li {
+        padding: 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Téléphones (480px et moins) */
+@media (max-width: 480px) {
+    #main-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #main-nav li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    #main-nav a {
+        padding: 0.8rem;
+        text-align: center;
+    }
+
+    .section {
+        padding: 2rem 1rem;
+        min-height: auto;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+
+    #accueil {
+        padding-top: 3rem;
+        min-height: 100vh;
+    }
+
+    #accueil h1 {
+        font-size: 1.8rem;
+    }
+
+    #accueil p {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+        display: block;
+        margin: 0.5rem auto;
+    }
+
+    #competences ul {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    #competences li {
+        padding: 1.2rem;
+    }
+}
