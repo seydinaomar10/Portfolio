@@ -68,6 +68,17 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+    
+    // Fermer le menu quand on clique en dehors (sur le body)
+    document.addEventListener('click', function(event) {
+        // Vérifier si le clic n'est pas sur le hamburger ou dans le menu
+        if (!hamburger.contains(event.target) && !nav.contains(event.target)) {
+            // Fermer le menu si ouvert
+            if (window.innerWidth <= 768 && nav.style.display === 'flex') {
+                nav.style.display = 'none';
+            }
+        }
+    });
 });
 
 // ===== 2. MODE SOMBRE / CLAIR =====
@@ -337,18 +348,30 @@ if (contactForm) {
         btnSubmit.textContent = '⏳ Envoi en cours...';
         btnSubmit.disabled = true; // Désactiver le bouton
         
-        // Envoyer les données au serveur
-        fetch('php/traiter_contact.php', {
-            // fetch() = faire une requête HTTP au serveur (alternative à XMLHttpRequest)
-            method: 'POST', // Méthode HTTP
-            body: formData // Les données du formulaire
+        // Envoyer les données au serveur (utilise l'action du formulaire pour la bonne URL)
+        const endpoint = contactForm.getAttribute('action') || 'src/php/traiter_contact.php';
+
+        fetch(endpoint, {
+            method: 'POST',
+            body: formData
         })
-        .then(response => {
-            // then() = quand la réponse arrive du serveur
-            // response = la réponse HTTP
-            
-            // Récupérer le JSON de la réponse
-            return response.json();
+        .then(async response => {
+            // Récupérer la réponse textuelle (peut être JSON ou HTML en cas d'erreur)
+            const text = await response.text();
+
+            if (!response.ok) {
+                // En cas d'erreur HTTP, afficher un message plus clair
+                const cleanText = text.replace(/<[^>]*>/g, '').trim();
+                throw new Error(`Erreur serveur (${response.status}) : ${cleanText || response.statusText}`);
+            }
+
+            try {
+                return JSON.parse(text);
+            } catch (err) {
+                // Afficher une partie de la réponse pour aider au débogage
+                const snippet = text.length > 500 ? text.slice(0, 500) + '...' : text;
+                throw new Error('Réponse inattendue du serveur (non JSON) : ' + snippet);
+            }
         })
         .then(data => {
             // data = les données JSON retournées par le serveur PHP
@@ -362,24 +385,26 @@ if (contactForm) {
                 // Succès
                 messageDiv.className = 'form-message success';
                 messageDiv.innerHTML = '<p>✅ ' + data.message + '</p>';
-                
+
+                if (data.warning) {
+                    messageDiv.innerHTML += '<p style="margin-top: 0.5rem; font-size: 0.9rem;">⚠️ ' + data.warning + '</p>';
+                }
+
                 // Réinitialiser le formulaire
                 contactForm.reset(); // reset() = vider tous les champs
-                
+
                 // Retirer le message après 5 secondes
                 setTimeout(function() {
                     messageDiv.style.display = 'none';
                 }, 5000);
-                // setTimeout() = exécuter une fonction après un délai
             } else {
                 // Erreur
                 messageDiv.className = 'form-message error';
-                
+
                 if (data.erreurs && data.erreurs.length > 0) {
                     // Si on a une liste d'erreurs
                     let htmlErreurs = '<p>❌ Des erreurs ont été détectées:</p><ul>';
                     data.erreurs.forEach(erreur => {
-                        // forEach = boucler sur chaque erreur
                         htmlErreurs += '<li>' + erreur + '</li>';
                     });
                     htmlErreurs += '</ul>';
@@ -389,7 +414,7 @@ if (contactForm) {
                     messageDiv.innerHTML = '<p>❌ ' + (data.message || 'Une erreur est survenue') + '</p>';
                 }
             }
-            
+
             messageDiv.style.display = 'block';
         })
         .catch(error => {

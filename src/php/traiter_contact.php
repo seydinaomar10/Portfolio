@@ -8,6 +8,11 @@
 // Démarrer la session pour gérer les variables globales
 session_start();
 
+// Désactiver l'affichage des erreurs dans la sortie HTTP (pour ne pas casser le JSON)
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
+error_reporting(E_ALL);
+
 // Définir le fuseau horaire (important pour les logs)
 date_default_timezone_set('Africa/Dakar');
 
@@ -21,7 +26,7 @@ $email_destinataire = 'omardiop7770@gmail.com';
 $email_expediteur = 'omardiop7770@gmail.com';
 
 // Dossier pour sauvegarder les messages (sans le champ email, securité)
-$dossier_messages = __DIR__ . '/../messages/';
+$dossier_messages = __DIR__ . '/../../data/messages/';
 
 // Créer le dossier s'il n'existe pas
 if (!is_dir($dossier_messages)) {
@@ -120,7 +125,7 @@ $ip_utilisateur = $_SERVER['REMOTE_ADDR'];
 // REMOTE_ADDR = l'adresse IP du client
 
 // Dossier pour les logs des IPs
-$dossier_ip = __DIR__ . '/../ip_logs/';
+$dossier_ip = __DIR__ . '/../../data/logs/ip_logs/';
 
 if (!is_dir($dossier_ip)) {
     mkdir($dossier_ip, 0755, true);
@@ -227,14 +232,20 @@ $corps_email = "<!DOCTYPE html>
 </body>
 </html>";
 
-// Envoyer l'email
-$email_envoy = mail(
+// Envoyer l'email (en local, la fonction mail() échoue souvent car il n'y a pas de serveur SMTP configuré)
+$email_envoy = @mail(
     $email_destinataire,  // À qui envoyer
     'Nouveau message: ' . $sujet,  // Sujet
     $corps_email,  // Corps du message
     $headers  // En-têtes
 );
-// mail() = fonction PHP native pour envoyer des emails
+// @mail() = suppression des warnings pour éviter de renvoyer du HTML non désiré
+
+// Si l'email n'a pas pu être envoyé, on note l'erreur mais on continue (le message est toujours sauvegardé)
+$mail_warning = null;
+if (!$email_envoy) {
+    $mail_warning = 'Impossible d\'envoyer l\'email (serveur local non configuré). Le message a été sauvegardé localement.';
+}
 
 // ===== 9. SAUVEGARDER LE MESSAGE LOCALEMENT =====
 // Garder une trace des messages reçus (backup)
@@ -267,11 +278,17 @@ file_put_contents($fichier_message, $contenu_message);
 header('Content-Type: application/json');
 http_response_code(200); // 200 = OK, requête réussie
 
-echo json_encode(array(
+$response = [
     'success' => true,
-    'message' => '✅ Message envoyé avec succès ! Je vous répondrai bientôt.',
+    'message' => '✅ Message sauvegardé avec succès ! Je vous répondrai bientôt.',
     'timestamp' => $timestamp
-));
+];
+
+if (!empty($mail_warning)) {
+    $response['warning'] = $mail_warning;
+}
+
+echo json_encode($response);
 
 // ===== FONCTION UTILITAIRE =====
 
@@ -301,7 +318,7 @@ function sanitize_filename($filename) {
 // ===== LOGS DU SYSTÈME =====
 // Enregistrer l'action pour le débogage
 
-$log_file = __DIR__ . '/../logs/contact.log';
+$log_file = __DIR__ . '/../../data/logs/contact.log';
 // __DIR__ = le dossier du fichier courant
 
 if (!is_dir(dirname($log_file))) {

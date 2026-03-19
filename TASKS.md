@@ -49,6 +49,17 @@ Ce fichier répertorie les tâches du projet et leur statut. Il doit être mis �
 - [✅] Ajouter les certifications
 - [✅] Ajouter le CV et informations de contact
 
+## Phase 7 : Tests
+- [✅] Test de soumission du formulaire (sauvegarde des messages, logs IP, avertissement pour email local)
+- [✅] Test de l'interface utilisateur (mode sombre fonctionnel, menu mobile se ferme, responsive sur mobile)
+- [🔄] Vérifier les logs IP dans data/logs/ip_logs/
+- [⏳] Tests avancés suggérés (performance, accessibilité, sécurité)
+
+## Phase 8 : Déploiement
+- [⏳] Préparer le site pour le déploiement (optimisation, compression)
+- [⏳] Choisir un hébergement et domaine
+- [⏳] Tests finaux en environnement de production
+
 ## Phase 7 : Test
 - [⏳] Tester l’affichage sur ordinateur
 - [⏳] Tester sur mobile
@@ -65,4 +76,4 @@ Ce fichier répertorie les tâches du projet et leur statut. Il doit être mis �
 - [✨] Ajouter un blog technique
 - [✨] Améliorer les animations
 
-*(Mettez à jour les crochets en fonction de l'avancement.)*
+*(Mettez à jour les crochets en fonction de l'avancement.)*- [🔄] Vérifier la sauvegarde des messages dans data/messages/
